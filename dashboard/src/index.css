@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-charcoal-50 text-charcoal-900 antialiased;
+    font-size: 15px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-body font-medium px-5 py-2.5 rounded-full transition-all duration-200 active:scale-95 inline-flex items-center gap-2 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-charcoal-950 hover:bg-charcoal-800 text-white font-body font-medium px-5 py-2.5 rounded-full transition-all duration-200 active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply border border-charcoal-200 hover:border-charcoal-400 text-charcoal-700 font-body font-medium px-5 py-2.5 rounded-full transition-all duration-200 active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-300;
+  }
+
+  .input {
+    @apply w-full bg-white border border-charcoal-200 rounded-xl px-4 py-3 text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition-all font-body text-sm;
+  }
+
+  .skeleton {
+    @apply bg-charcoal-100 animate-pulse rounded-xl;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium font-body;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5bfaf;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a99f8d;
+}
+
+/* Image lazy loading fade */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+img.loaded, img[loading="lazy"].loaded {
+  opacity: 1;
+}
